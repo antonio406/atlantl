@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #fe9900;
+  --color-brand-soft: #ffb240;
+  --color-ink: #323641;
+  --color-ink-deep: #1f222a;
+  --color-mist: #e2e3e7;
+  --color-paper: #f4f4f6;
+
+  --font-display: "Unbounded", system-ui, sans-serif;
+  --font-label: "Rajdhani", system-ui, sans-serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+}
+
+body {
+  @apply bg-paper text-ink font-sans antialiased;
+}
+
+::selection {
+  @apply bg-brand text-ink-deep;
+}
+
+@media (pointer: fine) {
+  body.has-cursor,
+  body.has-cursor a,
+  body.has-cursor button {
+    cursor: none;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
