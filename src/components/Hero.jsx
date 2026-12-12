@@ -7,37 +7,65 @@ import {
   useTransform,
 } from 'motion/react'
 import { Magnetic } from './Magnetic'
+import { SQUARES } from './LogoMark'
 
 const EASE = [0.22, 1, 0.36, 1]
 const WORD = 'ATLANTL'.split('')
 const HEADLINE = 'Soluciones digitales para el éxito de tu negocio.'.split(' ')
 
-// Floating squares that echo the logo; depth controls parallax intensity.
-const FLOATERS = [
-  { size: 'size-28 md:size-36', pos: 'left-[6%] top-[16%]', depth: 40, rounded: 'rounded-3xl', tone: 'bg-brand' },
-  { size: 'size-14 md:size-20', pos: 'right-[10%] top-[22%]', depth: -60, rounded: 'rounded-2xl', tone: 'bg-ink' },
-  { size: 'size-8 md:size-10', pos: 'right-[24%] bottom-[22%] hidden md:block', depth: 80, rounded: 'rounded-lg', tone: 'bg-brand' },
-  { size: 'size-5 md:size-6', pos: 'left-[22%] bottom-[18%] hidden md:block', depth: -90, rounded: 'rounded-md', tone: 'bg-ink' },
-  { size: 'size-10 md:size-14', pos: 'left-[58%] top-[34%] md:left-[42%] md:top-[12%]', depth: 25, rounded: 'rounded-xl', tone: 'border-2 border-brand' },
+// The Atlantl mark, oversized. Each square keeps its logo position but gets its own
+// parallax depth and idle float, so the cluster feels alive without breaking apart.
+const MARK = [
+  { ...SQUARES[0], depth: 14, spread: { x: -30, y: -24 } },
+  { ...SQUARES[1], depth: -20, spread: { x: 34, y: -12 } },
+  { ...SQUARES[2], depth: 28, spread: { x: -18, y: 30 } },
+  { ...SQUARES[3], depth: -12, spread: { x: 26, y: 34 } },
 ]
+const VB = { x: 25, y: 35, w: 150, h: 130 }
 
-function Floater({ f, mx, my, index }) {
-  const x = useTransform(mx, (v) => v * f.depth)
-  const y = useTransform(my, (v) => v * f.depth)
+function MarkSquare({ sq, index, mx, my, exit }) {
+  const x = useTransform(() => mx.get() * sq.depth * 2 + exit.get() * sq.spread.x)
+  const y = useTransform(() => my.get() * sq.depth * 2 + exit.get() * sq.spread.y)
+  const pct = (v, total) => `${(v / total) * 100}%`
+
   return (
     <m.div
-      className={`absolute ${f.pos}`}
-      style={{ x, y }}
-      initial={{ opacity: 0, scale: 0, rotate: -45 }}
-      animate={{ opacity: 1, scale: 1, rotate: 0 }}
-      transition={{ type: 'spring', stiffness: 120, damping: 14, delay: 0.9 + index * 0.1 }}
+      className="absolute"
+      style={{
+        left: pct(sq.x - VB.x, VB.w),
+        top: pct(sq.y - VB.y, VB.h),
+        width: pct(sq.s, VB.w),
+        aspectRatio: '1',
+        x,
+        y,
+      }}
+      initial={{ scale: 0, rotate: -60, opacity: 0 }}
+      animate={{ scale: 1, rotate: 0, opacity: 1 }}
+      transition={{ type: 'spring', stiffness: 170, damping: 15, delay: 0.55 + index * 0.12 }}
     >
       <m.div
-        className={`${f.size} ${f.rounded} ${f.tone}`}
-        animate={{ y: [0, -14, 0], rotate: [0, index % 2 ? 8 : -8, 0] }}
-        transition={{ duration: 5 + index, repeat: Infinity, ease: 'easeInOut' }}
+        className="size-full bg-brand"
+        style={{ borderRadius: pct(sq.r, sq.s) }}
+        animate={{ y: [0, -6 - index * 2, 0], rotate: [0, index % 2 ? 3 : -3, 0] }}
+        transition={{ duration: 4 + index * 0.7, repeat: Infinity, ease: 'easeInOut', delay: 1.6 + index * 0.2 }}
+        whileHover={{ scale: 1.08, rotate: index % 2 ? 8 : -8 }}
+        data-cursor
       />
     </m.div>
+  )
+}
+
+function HeroMark({ mx, my, exit }) {
+  return (
+    <div
+      className="absolute right-5 top-[16%] w-[68vw] md:right-[7%] md:top-[12%] md:w-[min(32vw,440px)]"
+      style={{ aspectRatio: `${VB.w} / ${VB.h}` }}
+      aria-hidden="true"
+    >
+      {MARK.map((sq, i) => (
+        <MarkSquare key={i} sq={sq} index={i} mx={mx} my={my} exit={exit} />
+      ))}
+    </div>
   )
 }
 
@@ -66,9 +94,7 @@ export function Hero() {
         style={{ scale, opacity, borderRadius: radius }}
         className="relative flex h-full flex-col justify-end overflow-hidden bg-mist px-5 pb-12 md:px-10 md:pb-16"
       >
-        {FLOATERS.map((f, i) => (
-          <Floater key={i} f={f} mx={mx} my={my} index={i} />
-        ))}
+        <HeroMark mx={mx} my={my} exit={scrollYProgress} />
 
         <div className="relative mx-auto w-full max-w-7xl">
           <m.p
