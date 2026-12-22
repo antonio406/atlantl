@@ -1,59 +1,39 @@
 import { useRef } from 'react'
 import { m, useScroll, useTransform } from 'motion/react'
 import { Scramble } from './Scramble'
-import { BookingMockup, CrmMockup, EmailMockup, ShopMockup, SocialMockup } from './Mockups'
+import { BrowserFrame } from './Mockups'
 
-// PLACEHOLDER: fictional projects. Replace with real client work before publishing.
 const PROJECTS = [
   {
-    name: 'Tostadores Altamira',
-    category: 'E-commerce',
-    year: '2025',
-    summary: 'Tienda en línea para café de especialidad con suscripciones mensuales y pagos integrados.',
-    result: '+42% ventas en línea',
-    palette: { bg: '#3b2a20', fg: '#f3e6d6', accent: '#fe9900' },
-    Mockup: ShopMockup,
+    name: 'MisFacturas',
+    category: 'Plataforma Web · SaaS Fiscal',
+    year: '2026',
+    url: 'https://misfacturas.com.mx/',
+    displayUrl: 'misfacturas.com.mx',
+    image: '/projects/misfacturas.png',
+    imageAlt: 'Captura de la plataforma MisFacturas para descarga masiva del SAT y conciliación de CFDI',
+    summary:
+      'Descarga masiva automática de CFDI del SAT, conciliación de complementos de pago (REP), validación CEP en Banxico y generación de PDF al instante.',
+    highlight: 'SAT · CFDI · REP en automático',
+    palette: { bg: '#15182e', fg: '#eef0ff', accent: '#6366f1' },
   },
   {
-    name: 'Nova Dental',
-    category: 'Sitio Web',
-    year: '2025',
-    summary: 'Sitio para clínica dental con agenda de citas desde el celular, sin llamadas.',
-    result: '3× citas agendadas',
-    palette: { bg: '#e8f1f4', fg: '#14323d', accent: '#3aa7c4' },
-    Mockup: BookingMockup,
-  },
-  {
-    name: 'Ferretería El Puente',
-    category: 'ZOHO',
-    year: '2024',
-    summary: 'ZOHO CRM e inventario conectados para tres sucursales y su equipo de ventas.',
-    result: '−60% tiempo en cotizaciones',
-    palette: { bg: '#323641', fg: '#e2e3e7', accent: '#fe9900' },
-    Mockup: CrmMockup,
-  },
-  {
-    name: 'Mezcal Sombra Azul',
-    category: 'Diseño · Social Media',
-    year: '2024',
-    summary: 'Identidad visual y estrategia de contenido para el lanzamiento de la marca.',
-    result: '18k seguidores en 6 meses',
-    palette: { bg: '#141b3a', fg: '#dfe4ff', accent: '#6c7cff' },
-    Mockup: SocialMockup,
-  },
-  {
-    name: 'Horizonte Norte',
-    category: 'Email Marketing',
-    year: '2023',
-    summary: 'Campañas automatizadas para inmobiliaria con seguimiento de prospectos.',
-    result: '34% tasa de apertura',
-    palette: { bg: '#f1ebe0', fg: '#2b2a26', accent: '#d9622b' },
-    Mockup: EmailMockup,
+    name: 'Sistema de Citas',
+    category: 'Aplicación Web · Gestión de Citas',
+    year: '2026',
+    url: 'https://citas.misfacturas.com.mx/presentacion',
+    displayUrl: 'citas.misfacturas.com.mx/presentacion',
+    image: '/projects/citas-misfacturas.png',
+    imageAlt: 'Captura de la presentación del Sistema de Citas para reservas 24/7, agenda, equipo y finanzas',
+    summary:
+      'Portal de reservas 24/7 con agenda en 5 vistas, control de equipo, comisiones, inventario y utilidad neta desde una sola plataforma.',
+    highlight: 'Portal 24/7 · Agenda · Finanzas',
+    palette: { bg: '#eceef2', fg: '#111318', accent: '#fe9900' },
   },
 ]
 
 function Card({ project, index, total, progress }) {
-  const { palette, Mockup } = project
+  const { palette } = project
   const start = index / total
   const scale = useTransform(progress, [start, 1], [1, 1 - (total - index) * 0.04])
   const shade = useTransform(progress, [start, 1], [0, index === total - 1 ? 0 : 0.45])
@@ -67,7 +47,7 @@ function Card({ project, index, total, progress }) {
           backgroundColor: palette.bg,
           color: palette.fg,
         }}
-        className="relative grid h-[82svh] w-full max-w-6xl origin-top grid-rows-[auto_1fr] overflow-hidden rounded-[2rem] md:h-[76svh] md:grid-cols-[0.85fr_1.15fr] md:grid-rows-1"
+        className="relative grid h-[82svh] w-full max-w-6xl origin-top grid-rows-[auto_1fr] overflow-hidden rounded-[2rem] md:h-[76svh] md:grid-cols-[0.82fr_1.18fr] md:grid-rows-1"
       >
         <div className="flex flex-col justify-between gap-4 p-6 md:p-12">
           <div className="flex items-center justify-between font-label text-xs font-bold uppercase tracking-[0.3em] opacity-70 md:text-sm">
@@ -81,9 +61,20 @@ function Card({ project, index, total, progress }) {
             <h3 className="mt-2 font-display text-3xl font-extrabold leading-[0.95] tracking-tight md:text-6xl">{project.name}</h3>
             <p className="mt-4 hidden max-w-sm opacity-75 md:block">{project.summary}</p>
           </div>
-          <p className="font-display text-xl font-extrabold md:text-3xl">
-            <span style={{ color: palette.accent }}>■</span> {project.result}
-          </p>
+          <div className="flex flex-col gap-3">
+            <p className="font-display text-lg font-extrabold md:text-2xl">
+              <span style={{ color: palette.accent }}>■</span> {project.highlight}
+            </p>
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex w-fit items-center gap-2 rounded-full border px-4 py-2 font-label text-xs font-bold uppercase tracking-[0.25em] transition-opacity hover:opacity-80 md:text-sm"
+              style={{ borderColor: `${palette.fg}33`, color: palette.fg }}
+            >
+              Visitar proyecto <span aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
 
         <div className="relative flex items-center justify-center overflow-hidden p-4 md:p-10">
@@ -91,9 +82,22 @@ function Card({ project, index, total, progress }) {
             className="absolute inset-0 opacity-60"
             style={{ background: `radial-gradient(circle at 60% 50%, ${palette.accent}55, transparent 60%)` }}
           />
-          <div className="relative flex w-full origin-center scale-[0.8] justify-center md:scale-100">
-            <Mockup palette={palette} />
-          </div>
+          <a
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Abrir ${project.name}`}
+            className="group relative block w-full max-w-2xl transition-transform duration-500 hover:scale-[1.02]"
+          >
+            <BrowserFrame url={project.displayUrl} className="w-full">
+              <img
+                src={project.image}
+                alt={project.imageAlt}
+                loading="lazy"
+                className="block aspect-[16/10] w-full object-cover object-top"
+              />
+            </BrowserFrame>
+          </a>
         </div>
 
         <m.div className="pointer-events-none absolute inset-0 bg-black" style={{ opacity: shade }} />
@@ -113,7 +117,7 @@ export function Projects() {
         <h2 className="font-display text-4xl font-extrabold leading-none tracking-tight md:text-7xl">
           <Scramble text="Proyectos" /> <Scramble text="recientes" className="text-brand" />
         </h2>
-        <p className="max-w-sm text-mist/60">Marcas que confiaron en nosotros para crecer en digital.</p>
+        <p className="max-w-sm text-mist/60">Plataformas reales que diseñamos y operamos en producción.</p>
       </div>
 
       <div ref={ref} className="relative pb-[8vh]">
