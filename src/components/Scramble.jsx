@@ -1,44 +1,39 @@
-import { useCallback, useEffect, useRef } from 'react'
-import { useInView, useReducedMotion } from 'motion/react'
+import { useRef } from 'react'
+import { m, useInView, useReducedMotion } from 'motion/react'
 
-const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+<>/'
+const EASE = [0.22, 1, 0.36, 1]
 
-// Text that decodes from random glyphs on first view and on hover.
-export function Scramble({ text, className = '', duration = 700 }) {
+// Editorial masked slide-up reveal: observes the outer static wrapper so intersection always fires.
+export function Scramble({ text, className = '', duration = 700, delay = 0 }) {
   const ref = useRef(null)
-  const frame = useRef(0)
-  const inView = useInView(ref, { once: true, margin: '-60px 0px' })
+  const inView = useInView(ref, { once: true, amount: 0.1 })
   const reduced = useReducedMotion()
 
-  const run = useCallback(() => {
-    if (reduced || !ref.current) return
-    cancelAnimationFrame(frame.current)
-    const start = performance.now()
-    const tick = (now) => {
-      const progress = Math.min((now - start) / duration, 1)
-      const revealed = Math.floor(progress * text.length)
-      ref.current.textContent = text
-        .split('')
-        .map((ch, i) => {
-          if (ch === ' ' || i < revealed) return ch
-          return GLYPHS[Math.floor(Math.random() * GLYPHS.length)]
-        })
-        .join('')
-      if (progress < 1) frame.current = requestAnimationFrame(tick)
-    }
-    frame.current = requestAnimationFrame(tick)
-  }, [text, duration, reduced])
+  if (reduced) {
+    return <span className={className}>{text}</span>
+  }
 
-  useEffect(() => {
-    if (inView) run()
-  }, [inView, run])
-
-  useEffect(() => () => cancelAnimationFrame(frame.current), [])
+  const words = text.split(' ')
+  const sec = Math.max(0.35, duration / 1000)
 
   return (
-    <span className={className} onPointerEnter={run}>
-      <span ref={ref} aria-hidden="true">
-        {text}
+    <span ref={ref} className={className}>
+      <span aria-hidden="true">
+        {words.map((word, i) => (
+          <span key={`${word}-${i}`} className="inline-block">
+            <span className="-my-[0.08em] inline-block overflow-hidden py-[0.08em] align-bottom">
+              <m.span
+                className="inline-block will-change-transform"
+                initial={{ y: '105%', opacity: 0 }}
+                animate={inView ? { y: '0%', opacity: 1 } : { y: '105%', opacity: 0 }}
+                transition={{ duration: sec, ease: EASE, delay: delay + i * 0.07 }}
+              >
+                {word}
+              </m.span>
+            </span>
+            {i < words.length - 1 ? '\u00A0' : ''}
+          </span>
+        ))}
       </span>
       <span className="sr-only">{text}</span>
     </span>

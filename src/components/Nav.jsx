@@ -57,7 +57,7 @@ function MobileMenu({ onClose }) {
         <p className="text-sm text-mist/60">
           Zumpango, Estado de México
           <br />
-          Marketing digital
+          Software, SaaS y marketing digital
         </p>
         <LogoMark className="size-14 text-brand" animate={false} />
       </m.div>

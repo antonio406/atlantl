@@ -125,15 +125,48 @@ export function Projects() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
 
   return (
-    <section id="proyectos" className="bg-ink-deep text-paper">
-      <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-5 pt-28 md:flex-row md:items-end md:px-10 md:pt-40">
-        <h2 className="font-display text-4xl font-extrabold leading-none tracking-tight md:text-7xl">
-          <Scramble text="Proyectos" /> <Scramble text="recientes" className="text-brand" />
-        </h2>
-        <p className="max-w-sm text-mist/60">Plataformas reales que diseñamos y operamos en producción.</p>
+    <section id="proyectos" className="relative bg-ink-deep text-paper">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-80 opacity-40"
+        style={{ background: 'radial-gradient(60% 100% at 20% 0%, rgba(254, 153, 0, 0.18), transparent 70%)' }}
+      />
+
+      <div className="relative mx-auto max-w-7xl px-5 pt-16 md:px-10 md:pt-24">
+        <div className="flex flex-col justify-between gap-8 border-b border-white/10 pb-8 md:flex-row md:items-end md:pb-10">
+          <div>
+            <p className="mb-4 inline-flex items-center gap-2 font-label text-xs font-bold uppercase tracking-[0.3em] text-brand">
+              <span className="size-1.5 rounded-full bg-brand" />
+              Portafolio · En producción
+            </p>
+            <h2 className="font-display text-4xl font-extrabold leading-none tracking-tight md:text-7xl">
+              <Scramble text="Proyectos" /> <Scramble text="recientes" className="text-brand" delay={0.12} />
+            </h2>
+          </div>
+
+          <div className="flex flex-col gap-4 md:items-end">
+            <p className="max-w-sm text-sm text-mist/70 md:text-right md:text-base">
+              Plataformas SaaS reales que diseñamos, desarrollamos y operamos hoy en producción.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {PROJECTS.map((p, i) => (
+                <a
+                  key={p.name}
+                  href={p.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-label text-xs font-bold uppercase tracking-[0.18em] text-mist/85 transition-colors hover:border-brand/60 hover:text-brand"
+                >
+                  <span className="text-brand">{String(i + 1).padStart(2, '0')}</span>
+                  {p.name}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div ref={ref} className="relative pb-[8vh]">
+      <div ref={ref} className="relative pb-[6vh]">
         {PROJECTS.map((p, i) => (
           <Card key={p.name} project={p} index={i} total={PROJECTS.length} progress={scrollYProgress} />
         ))}

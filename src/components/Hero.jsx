@@ -103,7 +103,7 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: EASE, delay: 0.3 }}
           >
-            Marketing <span className="text-brand">Digital</span> · México
+            Software, <span className="text-brand">SaaS</span> &amp; Marketing · México
           </m.p>
 
           <m.h1

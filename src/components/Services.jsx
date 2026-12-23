@@ -220,7 +220,7 @@ export function Services() {
           transition={{ duration: 0.8, ease: EASE }}
           className="font-display text-4xl font-extrabold leading-none tracking-tight md:text-6xl"
         >
-          <Scramble text="Lo que" /> <Scramble text="hacemos" className="text-brand" />
+          <Scramble text="Lo que" /> <Scramble text="hacemos" className="text-brand" delay={0.12} />
         </m.h2>
         <p className="max-w-sm text-sm text-ink/70 md:text-base">
           Siete especialidades, un solo objetivo: maximizar tu presencia en línea y hacer crecer tu negocio.

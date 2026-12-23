@@ -11,6 +11,7 @@ import { Services } from './components/Services'
 import { Projects } from './components/Projects'
 import { Assemble } from './components/Assemble'
 import { Process } from './components/Process'
+import { Faq } from './components/Faq'
 import { Contact } from './components/Contact'
 
 // Animation features are code-split and fetched after first paint.
@@ -57,6 +58,7 @@ export default function App() {
               <Projects />
               <Assemble />
               <Process />
+              <Faq />
             </main>
             <Contact />
           </>

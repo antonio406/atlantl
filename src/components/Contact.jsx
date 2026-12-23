@@ -5,10 +5,11 @@ import { Magnetic } from './Magnetic'
 
 const EASE = [0.22, 1, 0.36, 1]
 const LINKEDIN = 'https://mx.linkedin.com/company/atlantl-mexico'
+const YEAR = new Date().getFullYear()
 
 const FACTS = [
   { value: 2022, label: 'Año de fundación', format: (v) => Math.round(v) },
-  { value: 6, label: 'Especialidades', format: (v) => Math.round(v) },
+  { value: 7, label: 'Especialidades', format: (v) => Math.round(v) },
   { value: 100, label: 'Enfoque digital', format: (v) => `${Math.round(v)}%` },
 ]
 
@@ -95,7 +96,7 @@ export function Contact() {
           <Wordmark className="text-base" />
           <span className="font-label text-xs font-semibold tracking-[0.3em] text-brand">MÉXICO</span>
         </div>
-        <p className="text-sm text-mist/50">© {new Date().getFullYear()} Atlantl México. Soluciones digitales para el éxito de tu negocio.</p>
+        <p className="text-sm text-mist/50">© {YEAR} Atlantl México. Soluciones digitales para el éxito de tu negocio.</p>
       </div>
     </footer>
   )
