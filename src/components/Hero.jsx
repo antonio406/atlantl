@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import {
   m,
   useMotionValue,
@@ -49,6 +49,7 @@ function MarkSquare({ sq, index, mx, my, exit }) {
         animate={{ y: [0, -6 - index * 2, 0], rotate: [0, index % 2 ? 3 : -3, 0] }}
         transition={{ duration: 4 + index * 0.7, repeat: Infinity, ease: 'easeInOut', delay: 1.6 + index * 0.2 }}
         whileHover={{ scale: 1.08, rotate: index % 2 ? 8 : -8 }}
+        whileTap={{ scale: 1.1, rotate: index % 2 ? 9 : -9 }}
         data-cursor
       />
     </m.div>
@@ -71,6 +72,8 @@ function HeroMark({ mx, my, exit }) {
 
 export function Hero() {
   const ref = useRef(null)
+  const wordRef = useRef(null)
+  const [activeLetter, setActiveLetter] = useState(-1)
   const rawX = useMotionValue(0)
   const rawY = useMotionValue(0)
   const mx = useSpring(rawX, { stiffness: 60, damping: 18 })
@@ -82,14 +85,48 @@ export function Hero() {
   const wordY = useTransform(scrollYProgress, [0, 1], ['0%', '40%'])
   const radius = useTransform(scrollYProgress, [0, 1], [0, 48])
 
-  const onMove = (e) => {
+  const updatePointer = (clientX, clientY) => {
     const { innerWidth, innerHeight } = window
-    rawX.set(e.clientX / innerWidth - 0.5)
-    rawY.set(e.clientY / innerHeight - 0.5)
+    rawX.set(clientX / innerWidth - 0.5)
+    rawY.set(clientY / innerHeight - 0.5)
+  }
+
+  const onMove = (e) => updatePointer(e.clientX, e.clientY)
+
+  const onTouch = (e) => {
+    const t = e.touches[0]
+    if (t) updatePointer(t.clientX, t.clientY)
+  }
+
+  const resetPointer = () => {
+    rawX.set(0)
+    rawY.set(0)
+  }
+
+  const onWordTouch = (e) => {
+    const t = e.touches[0]
+    const el = wordRef.current
+    if (!t || !el) return
+    const rect = el.getBoundingClientRect()
+    if (t.clientY < rect.top - 16 || t.clientY > rect.bottom + 16) {
+      setActiveLetter(-1)
+      return
+    }
+    const idx = Math.floor(((t.clientX - rect.left) / rect.width) * WORD.length)
+    setActiveLetter(idx >= 0 && idx < WORD.length ? idx : -1)
   }
 
   return (
-    <section id="top" ref={ref} onPointerMove={onMove} className="relative h-[100svh] min-h-[640px]">
+    <section
+      id="top"
+      ref={ref}
+      onPointerMove={onMove}
+      onTouchStart={onTouch}
+      onTouchMove={onTouch}
+      onTouchEnd={resetPointer}
+      onTouchCancel={resetPointer}
+      className="relative h-[100svh] min-h-[640px]"
+    >
       <m.div
         style={{ scale, opacity, borderRadius: radius }}
         className="relative flex h-full flex-col justify-end overflow-hidden bg-mist px-5 pb-12 md:px-10 md:pb-16"
@@ -107,8 +144,13 @@ export function Hero() {
           </m.p>
 
           <m.h1
+            ref={wordRef}
             style={{ y: wordY }}
-            className="flex overflow-hidden font-display text-[13vw] font-extrabold leading-[0.85] tracking-tight text-ink xl:text-[10.5rem]"
+            onTouchStart={onWordTouch}
+            onTouchMove={onWordTouch}
+            onTouchEnd={() => setActiveLetter(-1)}
+            onTouchCancel={() => setActiveLetter(-1)}
+            className="flex select-none overflow-hidden font-display text-[13vw] font-extrabold leading-[0.85] tracking-tight text-ink xl:text-[10.5rem]"
             aria-label="Atlantl"
           >
             {WORD.map((ch, i) => (
@@ -118,10 +160,21 @@ export function Hero() {
                 initial={{ y: '110%', rotate: 8 }}
                 animate={{ y: '0%', rotate: 0 }}
                 transition={{ duration: 1.1, ease: EASE, delay: 0.35 + i * 0.06 }}
-                whileHover={{ y: '-8%', color: '#fe9900', transition: { duration: 0.2 } }}
+                onPointerEnter={() => setActiveLetter(i)}
+                onPointerLeave={() => setActiveLetter(-1)}
                 data-cursor
               >
-                {ch}
+                <m.span
+                  className="inline-block"
+                  animate={
+                    activeLetter === i
+                      ? { y: '-8%', color: '#fe9900' }
+                      : { y: '0%', color: 'var(--color-ink)' }
+                  }
+                  transition={{ duration: 0.2, ease: EASE }}
+                >
+                  {ch}
+                </m.span>
               </m.span>
             ))}
           </m.h1>
@@ -150,7 +203,7 @@ export function Hero() {
               <Magnetic>
                 <a
                   href="#servicios"
-                  className="group flex size-32 items-center justify-center rounded-full bg-ink text-center font-label text-sm font-bold uppercase tracking-[0.2em] text-paper transition-colors duration-300 hover:bg-brand hover:text-ink-deep md:size-40"
+                  className="group flex size-32 items-center justify-center rounded-full bg-ink text-center font-label text-sm font-bold uppercase tracking-[0.2em] text-paper transition-all duration-300 hover:bg-brand hover:text-ink-deep active:scale-95 active:bg-brand active:text-ink-deep md:size-40"
                 >
                   <span>
                     Explorar

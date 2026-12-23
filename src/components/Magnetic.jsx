@@ -7,10 +7,16 @@ export function Magnetic({ children, strength = 0.35, className = '' }) {
   const x = useSpring(useMotionValue(0), { stiffness: 200, damping: 14 })
   const y = useSpring(useMotionValue(0), { stiffness: 200, damping: 14 })
 
-  const onMove = (e) => {
+  const pull = (clientX, clientY) => {
     const rect = ref.current.getBoundingClientRect()
-    x.set((e.clientX - (rect.left + rect.width / 2)) * strength)
-    y.set((e.clientY - (rect.top + rect.height / 2)) * strength)
+    x.set((clientX - (rect.left + rect.width / 2)) * strength)
+    y.set((clientY - (rect.top + rect.height / 2)) * strength)
+  }
+
+  const onMove = (e) => pull(e.clientX, e.clientY)
+  const onTouch = (e) => {
+    const t = e.touches[0]
+    if (t) pull(t.clientX, t.clientY)
   }
   const reset = () => {
     x.set(0)
@@ -22,6 +28,10 @@ export function Magnetic({ children, strength = 0.35, className = '' }) {
       ref={ref}
       onPointerMove={onMove}
       onPointerLeave={reset}
+      onTouchStart={onTouch}
+      onTouchMove={onTouch}
+      onTouchEnd={reset}
+      onTouchCancel={reset}
       style={{ x, y }}
       className={`inline-block ${className}`}
     >
