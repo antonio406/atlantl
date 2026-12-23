@@ -18,17 +18,30 @@ const PROJECTS = [
     palette: { bg: '#15182e', fg: '#eef0ff', accent: '#6366f1' },
   },
   {
-    name: 'Sistema de Citas',
+    name: 'Turna',
     category: 'Aplicación Web · Gestión de Citas',
     year: '2026',
     url: 'https://citas.misfacturas.com.mx/presentacion',
     displayUrl: 'citas.misfacturas.com.mx/presentacion',
     image: '/projects/citas-misfacturas.png',
-    imageAlt: 'Captura de la presentación del Sistema de Citas para reservas 24/7, agenda, equipo y finanzas',
+    imageAlt: 'Captura de la presentación de Turna para reservas 24/7, agenda en vivo, comisiones, inventario y utilidad neta',
     summary:
-      'Portal de reservas 24/7 con agenda en 5 vistas, control de equipo, comisiones, inventario y utilidad neta desde una sola plataforma.',
+      'Reservas 24/7 desde el celular, agenda en 5 vistas, ticket en vivo, comisiones, inventario y utilidad neta en una sola plataforma.',
     highlight: 'Portal 24/7 · Agenda · Finanzas',
-    palette: { bg: '#eceef2', fg: '#111318', accent: '#fe9900' },
+    palette: { bg: '#eff3f0', fg: '#10241d', accent: '#1d5c49' },
+  },
+  {
+    name: 'Bitagym',
+    category: 'Plataforma Web · SaaS para Gimnasios',
+    year: '2026',
+    url: 'https://bitagym.com/',
+    displayUrl: 'bitagym.com',
+    image: '/projects/bitagym.png',
+    imageAlt: 'Captura de la plataforma Bitagym para gestión de gimnasios, afiliados, cobros, tienda, empleados y sedes',
+    summary:
+      'Software de gestión para gimnasios que centraliza afiliados, cobros, tienda, inventario, empleados y múltiples sedes desde una sola cuenta.',
+    highlight: 'Afiliados · Cobros · Multi-sede',
+    palette: { bg: '#111626', fg: '#f2f5ff', accent: '#f04e23' },
   },
 ]
 
